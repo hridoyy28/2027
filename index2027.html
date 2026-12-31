@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="bn-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tomar Jonno, 2027</title>
+<meta name="claude:search" content="A hand-drawn New Year 2027 greeting card in Banglish. It opens with a 10 second countdown, then shows doodle cats, a relationship journey, and a letter with falling flowers. Tap for fireworks.">
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;--sky:#27285c;--ink:#2b2340;--paper:#fff8fb;--pink:#ff8fb1;--sun:#ffd66b;--mint:#9ee6cf;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit}
+html,body{height:100%;margin:0}
+body{background:var(--sky);color:var(--paper);font-family:'Patrick Hand',cursive;font-size:20px;text-align:center;overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;gap:14px}
+h1{font:400 clamp(40px,12vw,68px)/1.1 'Gochi Hand',cursive;margin:0;color:var(--sun)}
+p{margin:0}
+button{font:inherit;cursor:pointer;color:var(--ink);background:var(--pink);border:3px solid var(--ink);border-radius:30px 26px 32px 24px;padding:10px 24px;box-shadow:4px 4px 0 var(--ink)}
+button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+button:focus-visible{outline:3px dashed var(--mint);outline-offset:4px}
+svg{width:100%;display:block}
+#cats{width:min(320px,85vw)}
+#note{background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:18px 24px 16px 28px;box-shadow:6px 6px 0 var(--pink);padding:18px;max-width:360px;min-height:128px;display:flex;align-items:center;justify-content:center;transform:rotate(-1.5deg)}
+[hidden]{display:none!important}
+#num{font:400 clamp(130px,45vw,240px)/1 'Gochi Hand',cursive;width:1.5em;height:1.5em;display:grid;place-items:center;border-radius:50%;border:5px solid var(--paper);color:var(--ink)}
+.pop{animation:pop .8s cubic-bezier(.2,1.8,.4,1)}
+@keyframes pop{from{transform:scale(.3)}}
+ol{list-style:none;margin:0;padding:0 0 0 18px;border-left:4px dashed var(--mint);text-align:left}
+li{margin:14px 0}li b{color:var(--sun);font-size:26px;display:block;font-weight:400}
+#letter{background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:14px;box-shadow:7px 7px 0 var(--pink);max-width:380px;padding:22px;text-align:left;line-height:1.5}
+#letter p{margin:0 0 12px}
+main{z-index:1}
+#bq{width:180px;margin:0 auto 12px;animation:pop 1s cubic-bezier(.2,1.8,.4,1)}
+.f{position:fixed;z-index:0;top:-50px;width:34px;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.pop{animation:none}.f{display:none}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<main id="count"><p>Ektu wait koro...</p><div id="num" aria-live="polite">10</div></main>
+<main id="card" hidden>
+  <h1>Happy New Year 2027</h1>
+  <svg id="cats" viewBox="0 0 320 190" role="img" aria-label="Duita biral pashapashi boshe ache" stroke="#2b2340" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M62 172Q52 100 100 98Q154 98 148 172Z" fill="#fff8fb"/>
+    <path d="M63 88L60 32L90 52Q106 47 120 52L148 30L147 88Q140 118 105 118Q68 117 63 88Z" fill="#fff8fb"/>
+    <path d="M172 172Q166 100 220 98Q268 100 258 172Z" fill="#ffd66b"/>
+    <path d="M173 88L172 30L200 52Q216 47 230 52L260 32L257 88Q250 118 215 118Q178 117 173 88Z" fill="#ffd66b"/>
+    <path d="M82 80q7-9 14 0M116 80q7-9 14 0M190 80q7-9 14 0M224 80q7-9 14 0M99 93q4 6 7 0q4 6 8 0M208 93q4 6 7 0q4 6 8 0" fill="none"/>
+    <g fill="#ff8fb1" stroke="none"><ellipse cx="80" cy="95" rx="9" ry="5"/><ellipse cx="132" cy="95" rx="9" ry="5"/><ellipse cx="189" cy="95" rx="9" ry="5"/><ellipse cx="241" cy="95" rx="9" ry="5"/></g>
+    <path d="M160 58C136 44 138 22 150 22Q158 23 160 32Q163 21 171 22C185 25 182 45 160 58Z" fill="#ff8fb1"/>
+    <path d="M10 174Q100 168 170 175T310 172" fill="none" stroke="#9ee6cf"/>
+  </svg>
+  <h1 style="font-size:32px">Amader journey</h1>
+  <ol>
+    <li><b>2024: Stranger</b>Gc theke porichoy hoisilo</li>
+    <li><b>2025: Friend</b>Koto bolar por accept korso</li>
+    <li><b>2026: Girlfriend (hard level)</b>Hehe poitta tho gesoi 😛</li>
+  </ol>
+  <button id="next">Next</button>
+</main>
+<main id="last" hidden>
+  <h1>Tomar chithi</h1>
+  <div id="letter">
+    <p>Priyo Maruu,</p>
+    <p>2024-e tumi chhile ochena ekjon. 2025-e hoye gele bondhu. Ar 2026-e amar shobcheye kacher manush.</p>
+    <p>Jhogra, obhiman, raat jege golpo, shob miliye tumi-i amar favourite.</p>
+    <p>2027-eo amar haat ta dhore theko. Ami chharchi na.</p>
+    <svg id="bq" viewBox="0 0 200 150" aria-hidden="true" stroke="#2b2340" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M100 140L55 55M100 140V35M100 140L145 55" stroke="#9ee6cf" stroke-width="6" fill="none"/><path d="M33 30L46 41L55 24L64 41L77 30Q81 72 55 72Q29 72 33 30Z" fill="#c7a6ff"/><path d="M45 52q4-6 8 0M57 52q4-6 8 0M51 59q4 4 8 0" fill="none"/><path d="M78 12L91 23L100 6L109 23L122 12Q126 54 100 54Q74 54 78 12Z" fill="#ff8fb1"/><path d="M90 34q4-6 8 0M102 34q4-6 8 0M96 41q4 4 8 0" fill="none"/><path d="M123 30L136 41L145 24L154 41L167 30Q171 72 145 72Q119 72 123 30Z" fill="#ffd66b"/><path d="M135 52q4-6 8 0M147 52q4-6 8 0M141 59q4 4 8 0" fill="none"/><path d="M62 92L100 148L138 92Q100 112 62 92Z" fill="#fff8fb"/><path d="M100 120L80 110V132ZL120 110V132Z" fill="#ff8fb1"/></svg>
+    <p>Happy New Year. Onek bhalobashi.<br>Iti, Hri</p>
+  </div>
+</main>
+<script>
+const msgs=["Notun bochorer prothom wish ta tomar jonno.","Tomar hashi ta 2027-eo emon-i thakuk. Oita amar favourite.","Jhogra hole ami age sorry bolbo. (Cheshta korbo, pakka.)","Ei bochor aro beshi ghurbo, aro beshi khabo, ar shob chobi tumi-i tulbe.","Je kono din kharap gele, ami achi. Shob shomoy.","Happy New Year, amar pagli. Onek onek bhalobashi!"];
+const $=id=>document.getElementById(id),c=$('c'),x=c.getContext('2d');
+let bits=[],on=false;
+function size(){c.width=innerWidth;c.height=innerHeight}size();onresize=size;
+function boom(a,b){const col=['#ff8fb1','#ffd66b','#9ee6cf','#fff8fb'][Math.random()*4|0];
+for(let k=0;k<36;k++){const t=k/36*6.283,s=1.5+Math.random()*2.5;bits.push({x:a,y:b,u:Math.cos(t)*s,v:Math.sin(t)*s,l:70,col})}}
+function draw(){x.clearRect(0,0,c.width,c.height);
+bits=bits.filter(p=>p.l-->0);
+for(const p of bits){p.x+=p.u;p.y+=p.v;p.v+=.04;x.globalAlpha=p.l/70;x.fillStyle=p.col;x.beginPath();x.arc(p.x,p.y,3,0,7);x.fill()}
+requestAnimationFrame(draw)}draw();
+const rnd=()=>boom(Math.random()*c.width,Math.random()*c.height*.5);
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const show=id=>{for(const m of document.querySelectorAll('main'))m.hidden=m.id!==id;scrollTo(0,0)};
+(()=>{on=true;let n=10;const el=$('num');
+const tick=()=>{el.textContent=n;el.style.background=['#ff8fb1','#ffd66b','#9ee6cf','#c7a6ff','#8fd0ff'][n%5];
+el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');boom(innerWidth/2,innerHeight/2)};
+tick();const t=setInterval(()=>{if(--n>0)return tick();clearInterval(t);show('card');for(let k=0;k<6;k++)setTimeout(rnd,k*250);if(!calm)setInterval(rnd,2200)},1000)})();
+addEventListener('pointerdown',e=>{if(on)boom(e.clientX,e.clientY)});
+$('next').onclick=()=>{show('last');setInterval(()=>{const f=document.createElement('span');f.className='f';f.setAttribute('aria-hidden','true');
+const col=['#ffb3cb','#d9c2ff','#ffe29a','#fff8fb','#b8efdd'][Math.random()*5|0];
+f.innerHTML=Math.random()<.25?'<svg viewBox="0 0 40 40"><path d="M20 35C-4 20 5 4 15 7Q19 8 20 13Q22 7 27 7C38 6 44 21 20 35Z" fill="#ff8fb1"/></svg>':'<svg viewBox="0 0 40 40"><g fill="'+col+'">'+[0,72,144,216,288].map(d=>'<ellipse cx="20" cy="9" rx="8" ry="10" transform="rotate('+d+' 20 20)"/>').join('')+'</g><circle cx="20" cy="20" r="9" fill="#ffd66b"/><path d="M15 19q2-3 4 0M21 19q2-3 4 0M17 23q3 3 6 0" fill="none" stroke="#2b2340" stroke-width="1.5" stroke-linecap="round"/></svg>';
+f.style.width=24+Math.random()*24+'px';
+f.style.left=Math.random()*94+'vw';f.style.animationDuration=4+Math.random()*4+'s';
+document.body.append(f);setTimeout(()=>f.remove(),8000)},350)};
+</script>
+</body>
+</html>
